@@ -87,14 +87,14 @@ class MatrixFactorization:
         """
         u = self.user_index[user_id]
         scores = self.mu + self.bu[u] + self.bi + self.Q @ self.P[u]   # every movie at once
-        scores = np.clip(scores, 0.5, 5.0)
+         
         all_movies = np.array(list(self.movie_index))
         seen = set(seen)
         picks = []
         for j in np.argsort(-scores):                                   # best first
             if all_movies[j] in seen or self.movie_counts[j] < min_ratings:
                 continue
-            picks.append((all_movies[j], scores[j]))
+            picks.append((all_movies[j], min(scores[j], 5.0)))   # rank by the real score, show max 5
             if len(picks) == n:
                 break
         return picks
