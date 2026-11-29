@@ -16,7 +16,7 @@ class MatrixFactorization:
         self.n_epochs = n_epochs     # how many passes over all the training ratings
         self.seed = seed
 
-    def fit(self, train, test=None):
+    def fit(self, train, test=None, verbose=True):
         """Learn biases and factors from a DataFrame with userId, movieId, rating."""
         rng = np.random.default_rng(self.seed)
 
@@ -58,7 +58,8 @@ class MatrixFactorization:
             train_rmse = self.rmse(train)
             test_rmse = self.rmse(test) if test is not None else float("nan")
             self.history.append((epoch, train_rmse, test_rmse))
-            print(f"Epoch {epoch:2d}: train RMSE {train_rmse:.4f}   test RMSE {test_rmse:.4f}")
+            if verbose:
+                print(f"Epoch {epoch:2d}: train RMSE {train_rmse:.4f}   test RMSE {test_rmse:.4f}")
         return self
 
     def predict(self, user_ids, movie_ids):
@@ -95,6 +96,20 @@ class MatrixFactorization:
             if all_movies[j] in seen or self.movie_counts[j] < min_ratings:
                 continue
             picks.append((all_movies[j], min(scores[j], 5.0)))   # rank by the real score, show max 5
+            if len(picks) == n:
+                break
+        return picks
+    def similar_movies(self, movie_id, n=10, min_ratings=20):
+        """Movies whose learned factors point in the most similar direction (cosine similarity)."""
+        target = self.Q[self.movie_index[movie_id]]
+        norms = np.linalg.norm(self.Q, axis=1) * np.linalg.norm(target)
+        similarity = (self.Q @ target) / np.maximum(norms, 1e-9)   # 1 = same direction, -1 = opposite
+        all_movies = np.array(list(self.movie_index))
+        picks = []
+        for j in np.argsort(-similarity):
+            if all_movies[j] == movie_id or self.movie_counts[j] < min_ratings:
+                continue
+            picks.append((all_movies[j], similarity[j]))
             if len(picks) == n:
                 break
         return picks
