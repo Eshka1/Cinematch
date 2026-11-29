@@ -113,3 +113,33 @@ class MatrixFactorization:
             if len(picks) == n:
                 break
         return picks
+    def recommend_for_new_user(self, my_ratings, n=10, min_ratings=10, strength=1.0):
+        """Recommendations for someone who isn't in the training data ("fold-in").
+
+        my_ratings: {movieId: rating}. The movie factors stay fixed; we only solve
+        for this one person's bias and taste factors, using ridge regression.
+        """
+        known = [(self.movie_index[m], r) for m, r in my_ratings.items() if m in self.movie_index]
+        if not known:
+            return []
+        idx = np.array([i for i, _ in known])
+        r = np.array([rating for _, rating in known])
+
+        # Each rated movie gives one equation:  rating - mu - movie_bias = user_bias + p . q_movie
+        A = np.hstack([np.ones((len(idx), 1)), self.Q[idx]])     # [1, movie factors]
+        y = r - self.mu - self.bi[idx]
+        # Ridge regression: the best user bias and factors, kept small by `strength`
+        x = np.linalg.solve(A.T @ A + strength * np.eye(A.shape[1]), A.T @ y)
+        user_bias, p = x[0], x[1:]
+
+        scores = self.mu + user_bias + self.bi + self.Q @ p
+        all_movies = np.array(list(self.movie_index))
+        rated = set(my_ratings)
+        picks = []
+        for j in np.argsort(-scores):
+            if all_movies[j] in rated or self.movie_counts[j] < min_ratings:
+                continue
+            picks.append((all_movies[j], min(scores[j], 5.0)))
+            if len(picks) == n:
+                break
+        return picks

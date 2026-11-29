@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Limelight&display=swap');
+
+:root {
+    --velvet: #1F0B12;
+    --panel: #2E121C;
+    --brass: #C9A45C;
+    --paper: #F2E3C6;
+    --ink: #3A1420;
+    --muted: #BFA9A1;
+}
+
+html,
+body,
+[class*="st-"],
+.stMarkdown,
+button,
+input,
+textarea {
+    font-family: 'Archivo', sans-serif;
+}
+
+/* ---------- header ---------- */
+.wordmark {
+    font-family: 'Limelight', serif;
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    line-height: 1;
+    color: var(--paper);
+    margin: 0.4rem 0 0.6rem;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 38rem;
+    line-height: 1.5;
+    margin-bottom: 1.6rem;
+}
+
+/* ---------- tabs ---------- */
+[data-testid="stTabs"] button p {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.section-note {
+    color: var(--muted);
+    max-width: 40rem;
+    line-height: 1.5;
+    margin: 0.2rem 0 1rem;
+}
+
+/* ---------- ticket stubs ---------- */
+.tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+    margin: 0.6rem 0 1.4rem;
+}
+
+.ticket {
+    display: flex;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    min-height: 118px;
+}
+
+.ticket-main {
+    flex: 1;
+    padding: 14px 16px 14px 18px;
+    min-width: 0;
+}
+
+.ticket-no {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+}
+
+.ticket-title {
+    font-stretch: 78%;
+    font-weight: 650;
+    font-size: 1.18rem;
+    line-height: 1.2;
+    margin: 4px 0 6px;
+}
+
+.ticket-meta {
+    font-size: 0.84rem;
+    opacity: 0.72;
+    line-height: 1.35;
+}
+
+.ticket-stub {
+    position: relative;
+    width: 92px;
+    flex-shrink: 0;
+    border-left: 2px dashed rgba(58, 20, 32, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* half-circle notches where the stub tears off */
+.ticket-stub::before,
+.ticket-stub::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--velvet);
+}
+
+.ticket-stub::before {
+    top: -8px;
+}
+
+.ticket-stub::after {
+    bottom: -8px;
+}
+
+.ticket-score {
+    font-stretch: 75%;
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+}
+
+.ticket-label {
+    font-size: 0.72rem;
+    opacity: 0.65;
+    margin-top: 4px;
+}
+
+.footer {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--panel);
+}
+
+/* hide the little link icons Streamlit adds next to headings */
+[data-testid="stHeaderActionElements"] {
+    display: none;
+}
+
+/* ---------- confirmation after submitting ---------- */
+.submitted {
+    border-left: 3px solid var(--brass);
+    background: var(--panel);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 0.4rem 0 1.4rem;
+}
+
+.submitted p {
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--paper);
+}
+
+.submitted ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.submitted li span {
+    color: var(--brass);
+    font-weight: 600;
+}

@@ -1,0 +1,9 @@
+[theme]
+base = "dark"
+primaryColor = "#C9A45C"              # brass
+backgroundColor = "#1F0B12"           # velvet
+secondaryBackgroundColor = "#2E121C"  # panel
+textColor = "#EFE4DC"
+
+[client]
+toolbarMode = "minimal"               # hides the Deploy button
