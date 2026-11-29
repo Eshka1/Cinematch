@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# MovieLens data: download it with the script instead of uploading it
+data/
